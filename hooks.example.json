@@ -1,5 +1,5 @@
 {
-  "contextos-m0-inspector": {
+  "contextos-hook-inspector": {
     "enabled": true,
     "PostToolUse": [
       {
@@ -7,7 +7,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:/Users/Aarsh/AppData/Local/Programs/Python/Python312/python.exe D:/ContextWeb/inspector/hook_inspector.py",
+            "command": "\"<PYTHON_3_12_EXE>\" \"<PROJECT_ROOT>/inspector/hook_inspector.py\"",
             "timeout": 10
           }
         ]

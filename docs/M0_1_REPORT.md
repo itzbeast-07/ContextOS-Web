@@ -1,8 +1,8 @@
 # ContextOS — M0.1 Live Validation Report
 
-> **Date:** 2026-12-25  
-> **Environment:** Windows (`win32`, Windows PowerShell `5.1`), Python `3.12.4`, Workspace `D:\ContextWeb`  
-> **Scope:** M0.1 Live Validation ONLY (live hook verification, transcript freshness, token metric semantics, storage comparison, session recovery feasibility, and exit-code failure semantics). M1 was **not** started. No database, compression engine, dashboard, MCP server, or external dependencies were added.
+> - **Date:** 2026-12-25
+> - **Environment:** Windows (`win32`, Windows PowerShell `5.1`), Python `3.12.4`, Workspace `<WORKSPACE>`
+> - **Scope:** M0.1 Live Validation ONLY (live hook verification, transcript freshness, token metric semantics, storage comparison, session recovery feasibility, and exit-code failure semantics). M1 was **not** started. No database, compression engine, dashboard, MCP server, or external dependencies were added.
 
 ---
 
@@ -10,7 +10,7 @@
 
 **Verdict: PASS — Workspace `PostToolUse` hooks fire live in a new conversation.**
 
-- **Root cause of M0 non-firing:** `.agents\hooks.json` is loaded at **conversation startup**, not hot-reloaded mid-session. Once a fresh conversation was opened in `D:\ContextWeb`, Antigravity executed the existing `.agents\hooks.json` configuration automatically with **zero configuration changes** and **zero global setting changes**.
+- **Root cause of M0 non-firing:** `.agents\hooks.json` is loaded at **conversation startup**, not hot-reloaded mid-session. Once a fresh conversation was opened in `<WORKSPACE>`, Antigravity executed the existing `.agents\hooks.json` configuration automatically with **zero configuration changes** and **zero global setting changes**.
 - **Controlled test executed:** `Write-Output "HOOK_TEST_M01"` (returned `Command exited with code 0`, output `HOOK_TEST_M01`).
 - **Log file verification (`logs/hook_events.jsonl`):**
   - **Lines 1–4** are the 4 offline synthetic records from M0 (`scripts/test_inspector_stdin.py`).
@@ -21,9 +21,9 @@
 
 | Attribute | Synthetic Test Events (Lines 1–4) | Live Antigravity Events (Lines 5+) |
 | :--- | :--- | :--- |
-| `process_cwd` | `"D:\\ContextWeb"` | `"d:\\ContextWeb\\.agents"` |
+| `process_cwd` | `"<WORKSPACE>"` | `"<WORKSPACE>\\.agents"` |
 | `top_level_keys` count | `0`, `2`, or `3` | **`13`** |
-| `conversationId` hash | `"7ac1b8d7010b"` (fake UUID) | `"e8d43d0aa4be"` (current live conversation) |
+| `conversationId` hash | `"<SYNTHETIC_ID_HASH>"` (fake UUID) | `"<CONV_ID_HASH>"` (current live conversation) |
 | Tool call schema | `toolCall.toolName` | **`toolCall.name`**, `toolCall.id`, `toolCall.args` |
 | Tool output key | `output` | **`result`** (plus separate `error` string) |
 | `hookEventName` | Absent | `"PostToolUse"` |
@@ -42,7 +42,7 @@ Observed verbatim from a live `PostToolUse` record (`parse_status: "ok"`, `stdin
   "captured_at_utc": "2026-12-25T12:23:41.244328+00:00",
   "inspector_version": "m0-0.1.0",
   "stdin_len_bytes": 5557,
-  "process_cwd": "d:\\ContextWeb\\.agents",
+  "process_cwd": "<WORKSPACE>\\.agents",
   "platform": "win32",
   "parse_status": "ok",
   "top_level_keys": [
@@ -65,14 +65,14 @@ Observed verbatim from a live `PostToolUse` record (`parse_status: "ok"`, `stdin
     "len": 13,
     "keys": {
       "artifactDirectoryPath": { "type": "str", "len_chars": 77, "len_lines": 1 },
-      "conversationId": { "type": "str", "len_chars": 36, "len_lines": 1, "id_hash": "e8d43d0aa4be" },
-      "cwd": { "type": "str", "len_chars": 13, "len_lines": 1, "value": "d:\\ContextWeb" },
+      "conversationId": { "type": "str", "len_chars": 36, "len_lines": 1, "id_hash": "<CONV_ID_HASH>" },
+      "cwd": { "type": "str", "len_chars": 13, "len_lines": 1, "value": "<WORKSPACE>" },
       "error": { "type": "str", "len_chars": 0, "len_lines": 0 },
       "hookEventName": { "type": "str", "len_chars": 11, "len_lines": 1, "value": "PostToolUse" },
       "lastUserInput": { "type": "str", "len_chars": 4582, "len_lines": 109 },
       "modelName": { "type": "str", "len_chars": 20, "len_lines": 1, "value": "gemini-helium-medium" },
       "result": { "type": "str", "len_chars": 60, "len_lines": 5 },
-      "rootConversationId": { "type": "str", "len_chars": 36, "len_lines": 1, "id_hash": "e8d43d0aa4be" },
+      "rootConversationId": { "type": "str", "len_chars": 36, "len_lines": 1, "id_hash": "<CONV_ID_HASH>" },
       "stepIdx": { "type": "int" },
       "toolCall": {
         "type": "dict",
@@ -201,7 +201,7 @@ Do **not** equate stored `output.txt` length with actual model input length: for
 **In-sandbox cross-session discovery verdict: BLOCKED by ACLs / sandbox isolation.**
 
 - Under `%USERPROFILE%\.gemini\antigravity\brain\`, `27` sibling conversation directories existed during validation:
-  - `12` were readable in the sandbox (`0` matched `D:\ContextWeb`).
+  - `12` were readable in the sandbox (`0` matched `<WORKSPACE>`).
   - `15` raised `PermissionError: [WinError 5] Access is denied` (preventing discovery of the prior M0 conversation from *inside* a new agent sandbox).
 - **Important architectural insight:** Within a *single* conversation (or from a **host-side** reader with permission, or via a **workspace-local index** written by the live `PostToolUse` hook), `transcript.jsonl` + `transcript_full.jsonl` already contain every element needed for session recovery:
   - **Objectives:** `USER_INPUT.content` (full in `transcript_full.jsonl`).
@@ -210,7 +210,7 @@ Do **not** equate stored `output.txt` length with actual model input length: for
   - **Passing/failing tests:** Unstructured `content` parsing (or `steps/<n>/output.txt` when large).
   - **Incomplete work / last recorded ops:** Tail records ordered by `step_index`, with `status` check.
   - **Supporting evidence:** Every item maps directly to a monotonic `step_index` and `created_at` timestamp.
-- **Cleanest solution for M1:** Have the live `PostToolUse` hook append a lightweight session-index entry (`conversationId` hash, `workspacePaths`, `cwd`, `transcriptPath`) to a **workspace-local** file (e.g., `.contextos/sessions.jsonl` or `logs/sessions.jsonl`). That enables instant, permission-safe session recovery for `D:\ContextWeb` without ever scanning unrelated projects' brain directories.
+- **Cleanest solution for M1:** Have the live `PostToolUse` hook append a lightweight session-index entry (`conversationId` hash, `workspacePaths`, `cwd`, `transcriptPath`) to a **workspace-local** file (e.g., `.contextos/sessions.jsonl` or `logs/sessions.jsonl`). That enables instant, permission-safe session recovery for `<WORKSPACE>` without ever scanning unrelated projects' brain directories.
 
 ---
 
@@ -228,7 +228,7 @@ Do **not** equate stored `output.txt` length with actual model input length: for
 **Conclusion:** Antigravity's transcript faithfully records the **PowerShell wrapper process's exit code**, not the underlying native binary's exact non-zero exit code. Treat `exit_code == 0` vs `exit_code != 0` as reliable for single commands, **do not** depend on specific non-zero exit codes (e.g. `7` vs `1`) from native Windows binaries unless the command explicitly emits `$LASTEXITCODE` or runs `exit $LASTEXITCODE`.
 
 ### Other Windows-Specific Findings
-1. Hook subprocess `cwd` is `d:\ContextWeb\.agents` (not the workspace root `d:\ContextWeb`), while the payload's `cwd` field is `"d:\\ContextWeb"`. Always resolve workspace-relative paths from the payload's `cwd` / `workspacePaths` or script `__file__`, never `os.getcwd()`.
+1. Hook subprocess `cwd` is `<WORKSPACE>\.agents` (not the workspace root `<WORKSPACE>`), while the payload's `cwd` field is `"<WORKSPACE>"`. Always resolve workspace-relative paths from the payload's `cwd` / `workspacePaths` or script `__file__`, never `os.getcwd()`.
 2. Workspace-scoped `.agents\hooks.json` is loaded at conversation startup — changes require opening a new conversation.
 3. Sandbox ACLs deny reading 15/27 sibling brain directories (`WinError 5`).
 
@@ -269,4 +269,4 @@ Do **not** choose hook-only or transcript-only for M1:
    - Tracks `(st_ino, byte_offset)` and handles incomplete trailing JSONL lines safely.
    - Reads **exact per-invocation token usage**: `uncached_input = input_tokens`, `cached_input = cache_read_tokens`, `total_prompt_context = input_tokens + cache_read_tokens`, `output = output_tokens`.
    - Uses `transcript_full.jsonl` when `truncated_fields` is present for `USER_INPUT` / `read_file` / `tool_calls`, and reads `steps/<n>/output.txt` when analyzing full large `run_command` outputs (without conflating its size with model input tokens).
-   - Uses the workspace-local session index created by the hook for fast, permission-safe session recovery strictly scoped to `D:\ContextWeb`.
+   - Uses the workspace-local session index created by the hook for fast, permission-safe session recovery strictly scoped to `<WORKSPACE>`.

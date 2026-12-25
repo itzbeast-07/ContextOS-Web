@@ -1,15 +1,15 @@
 # ContextOS — M0 Technical Feasibility Report
 
-> **Date:** 2026-12-25  
-> **Environment:** Windows (`win32`), Python `3.12.4`, Workspace `D:\ContextWeb`  
-> **Scope:** M0 Technical Feasibility Investigation ONLY. No database, compression, MCP server, dashboard, or paid APIs were implemented.
+> - **Date:** 2026-12-25
+> - **Environment:** Windows (`win32`), Python `3.12.4`, Workspace `<WORKSPACE>`
+> - **Scope:** M0 Technical Feasibility Investigation ONLY. No database, compression, MCP server, dashboard, or paid APIs were implemented.
 
 ---
 
 ## 1. Project Files Created
 
 ```text
-D:\ContextWeb\
+<WORKSPACE>\
 ├── .gitignore                        # Excludes logs/, *.jsonl, __pycache__/, .env
 ├── .agents\hooks.json                # Workspace-scoped PostToolUse hook config
 ├── hooks.example.json                # Clean template configuration
@@ -29,7 +29,7 @@ D:\ContextWeb\
 ```
 
 **Pre-existing configuration check:**
-- `D:\ContextWeb` was completely empty before M0.
+- `<WORKSPACE>` was completely empty before M0.
 - Neither `%USERPROFILE%\.gemini\config\hooks.json` nor `%USERPROFILE%\.gemini\antigravity\hooks.json` existed, so no existing hooks were modified or overwritten.
 
 ---
@@ -48,7 +48,7 @@ D:\ContextWeb\
         "hooks": [
           {
             "type": "command",
-            "command": "C:/Users/Aarsh/AppData/Local/Programs/Python/Python312/python.exe D:/ContextWeb/inspector/hook_inspector.py",
+            "command": "<USER_HOME>/AppData/Local/Programs/Python/Python312/python.exe <WORKSPACE>/inspector/hook_inspector.py",
             "timeout": 10
           }
         ]
@@ -57,17 +57,17 @@ D:\ContextWeb\
   }
 }
 ```
-> **Note:** Open a **new conversation** inside `D:\ContextWeb` (or reload the workspace) to confirm whether Antigravity loads `.agents\hooks.json` at session startup.
+> **Note:** Open a **new conversation** inside `<WORKSPACE>` (or reload the workspace) to confirm whether Antigravity loads `.agents\hooks.json` at session startup.
 
 ### Disable temporarily (without deleting files)
-Change `"enabled": true` to `"enabled": false` in `D:\ContextWeb\.agents\hooks.json`.
+Change `"enabled": true` to `"enabled": false` in `<WORKSPACE>\.agents\hooks.json`.
 
 ### Remove completely
 ```powershell
-Remove-Item -Recurse -Force D:\ContextWeb\.agents
-Remove-Item -Recurse -Force D:\ContextWeb\logs
+Remove-Item -Recurse -Force <WORKSPACE>\.agents
+Remove-Item -Recurse -Force <WORKSPACE>\logs
 ```
-If you want to remove the entire M0 project later, delete `D:\ContextWeb`. Nothing global in `%USERPROFILE%\.gemini\config\` was changed.
+If you want to remove the entire M0 project later, delete `<WORKSPACE>`. Nothing global in `%USERPROFILE%\.gemini\config\` was changed.
 
 ---
 
@@ -76,10 +76,10 @@ If you want to remove the entire M0 project later, delete `D:\ContextWeb`. Nothi
 All 4 synthetic cases in `scripts\test_inspector_stdin.py` passed with `exit=0`, `stdout='{}'`, `stderr=''`:
 
 ```json
-{"captured_at_utc": "2026-12-25T12:00:50.464434+00:00", "inspector_version": "m0-0.1.0", "stdin_len_bytes": 186, "process_cwd": "D:\\ContextWeb", "platform": "win32", "parse_status": "ok", "top_level_keys": ["conversationId", "output", "toolCall"], "schema": {"type": "dict", "len": 3, "keys": {"conversationId": {"type": "str", "len_chars": 36, "len_lines": 1, "id_hash": "7ac1b8d7010b"}, "toolCall": {"type": "dict", "len": 2, "keys": {"toolName": {"type": "str", "len_chars": 11, "len_lines": 1, "value": "run_command"}, "args": {"type": "dict", "len": 1, "keys": {"CommandLine": {"type": "str", "len_chars": 18, "len_lines": 1}}}}}, "output": {"type": "str", "len_chars": 24, "len_lines": 3}}}}
-{"captured_at_utc": "2026-12-25T12:00:50.637597+00:00", "inspector_version": "m0-0.1.0", "stdin_len_bytes": 130, "process_cwd": "D:\\ContextWeb", "platform": "win32", "parse_status": "ok", "top_level_keys": ["output", "toolCall"], "schema": {"type": "dict", "len": 2, "keys": {"toolCall": {"type": "dict", "len": 2, "keys": {"toolName": {"type": "str", "len_chars": 11, "len_lines": 1, "value": "run_command"}, "args": {"type": "dict", "len": 1, "keys": {"CommandLine": {"type": "str", "len_chars": 9, "len_lines": 1}}}}}, "output": {"type": "str", "len_chars": 37, "len_lines": 1, "redacted": true}}}}
-{"captured_at_utc": "2026-12-25T12:00:50.786999+00:00", "inspector_version": "m0-0.1.0", "stdin_len_bytes": 15, "process_cwd": "D:\\ContextWeb", "platform": "win32", "parse_status": "invalid_json", "error_type": "JSONDecodeError"}
-{"captured_at_utc": "2026-12-25T12:00:50.950682+00:00", "inspector_version": "m0-0.1.0", "stdin_len_bytes": 0, "process_cwd": "D:\\ContextWeb", "platform": "win32", "parse_status": "empty_stdin"}
+{"captured_at_utc": "2026-12-25T12:00:50.464434+00:00", "inspector_version": "m0-0.1.0", "stdin_len_bytes": 186, "process_cwd": "<WORKSPACE>", "platform": "win32", "parse_status": "ok", "top_level_keys": ["conversationId", "output", "toolCall"], "schema": {"type": "dict", "len": 3, "keys": {"conversationId": {"type": "str", "len_chars": 36, "len_lines": 1, "id_hash": "<SYNTHETIC_ID_HASH>"}, "toolCall": {"type": "dict", "len": 2, "keys": {"toolName": {"type": "str", "len_chars": 11, "len_lines": 1, "value": "run_command"}, "args": {"type": "dict", "len": 1, "keys": {"CommandLine": {"type": "str", "len_chars": 18, "len_lines": 1}}}}}, "output": {"type": "str", "len_chars": 24, "len_lines": 3}}}}
+{"captured_at_utc": "2026-12-25T12:00:50.637597+00:00", "inspector_version": "m0-0.1.0", "stdin_len_bytes": 130, "process_cwd": "<WORKSPACE>", "platform": "win32", "parse_status": "ok", "top_level_keys": ["output", "toolCall"], "schema": {"type": "dict", "len": 2, "keys": {"toolCall": {"type": "dict", "len": 2, "keys": {"toolName": {"type": "str", "len_chars": 11, "len_lines": 1, "value": "run_command"}, "args": {"type": "dict", "len": 1, "keys": {"CommandLine": {"type": "str", "len_chars": 9, "len_lines": 1}}}}}, "output": {"type": "str", "len_chars": 37, "len_lines": 1, "redacted": true}}}}
+{"captured_at_utc": "2026-12-25T12:00:50.786999+00:00", "inspector_version": "m0-0.1.0", "stdin_len_bytes": 15, "process_cwd": "<WORKSPACE>", "platform": "win32", "parse_status": "invalid_json", "error_type": "JSONDecodeError"}
+{"captured_at_utc": "2026-12-25T12:00:50.950682+00:00", "inspector_version": "m0-0.1.0", "stdin_len_bytes": 0, "process_cwd": "<WORKSPACE>", "platform": "win32", "parse_status": "empty_stdin"}
 ```
 
 Notice:
@@ -93,7 +93,7 @@ Notice:
 ## 4. Observed Antigravity Transcript Structure (Verified Live)
 
 Inspected file:
-`C:\Users\Aarsh\.gemini\antigravity\brain\<conversation-id>\.system_generated\logs\transcript.jsonl`
+`C:\Users\<USER>\.gemini\antigravity\brain\<conversation-id>\.system_generated\logs\transcript.jsonl`
 (companion file `transcript_full.jsonl` also exists in the same folder: `198,861` bytes vs. `101,102` bytes for compact `transcript.jsonl` at the time of inspection).
 
 **Compact `transcript.jsonl` metrics (53 lines inspected, 0 invalid JSON lines):**
@@ -139,7 +139,7 @@ Inspected file:
 | Failing unit test (`unittest -k test_add_intentional_fail`) | `exit_code=1`, full traceback & `AssertionError: 4 != 5` captured. |
 | Large synthetic output (250 lines) | Tool output truncated inline (~6.9 KB previewed out of 16,795 bytes) and full output written to `steps/53/output.txt`. |
 | Live `PostToolUse` hook trigger in same session | **Did NOT fire during the same already-running conversation** (`logs\hook_events.jsonl` still contained only the 4 offline synthetic rows). |
-| New conversation continuity test | **Requires user action:** Open a fresh conversation in `D:\ContextWeb` and run one harmless command (e.g. `Write-Output hi`) to test whether Antigravity loads `.agents\hooks.json` at startup. |
+| New conversation continuity test | **Requires user action:** Open a fresh conversation in `<WORKSPACE>` and run one harmless command (e.g. `Write-Output hi`) to test whether Antigravity loads `.agents\hooks.json` at startup. |
 
 **Key Windows compatibility takeaways:**
 1. Always store absolute paths with forward slashes (or properly escaped JSON backslashes) in `hooks.json`.
@@ -215,7 +215,7 @@ Inspected file:
 - **How:** Reads `sys.stdin`, recursively walks JSON objects to record schema metadata, writes one JSON line to `logs\hook_events.jsonl`.
 - **Why chosen:** Fastest startup time and easiest to read end-to-end.
 - **Alternatives:** Pydantic, Typer, or Node/TS script (heavier startup for a per-tool-call hook).
-- **Manual verification:** `python D:\ContextWeb\scripts\test_inspector_stdin.py`.
+- **Manual verification:** `python <WORKSPACE>\scripts\test_inspector_stdin.py`.
 
 ### 2. Fail-open contract (`try/except Exception` → `{}` + exit `0`)
 - **What:** Any crash, bad JSON, or disk error is swallowed and returns `{}` with exit code `0`.
@@ -232,7 +232,7 @@ Inspected file:
 - **Manual verification:** Open `logs\hook_events.jsonl` after running `test_inspector_stdin.py` and confirm `"redacted": true` appears with no `sk-...` string.
 
 ### 4. Workspace-local `.agents\hooks.json` instead of global `~/.gemini/config/hooks.json`
-- **What:** Scoped the hook strictly to `D:\ContextWeb`.
+- **What:** Scoped the hook strictly to `<WORKSPACE>`.
 - **Why:** Keeps all your other Antigravity projects completely unaffected during M0 testing.
 - **Alternatives:** Global `~/.gemini/config/hooks.json` (harder to isolate, impacts every session).
 - **Manual verification:** Delete `.agents\` to uninstall cleanly with zero global side effects.
@@ -241,6 +241,6 @@ Inspected file:
 
 ## Recommended Next Step (Before Starting M1)
 
-1. Open a **new conversation** in `D:\ContextWeb` and run a single harmless tool call (e.g., `Write-Output "HOOK_TEST"`).
-2. Check whether `D:\ContextWeb\logs\hook_events.jsonl` gained new entries beyond the 4 offline synthetic lines.
+1. Open a **new conversation** in `<WORKSPACE>` and run a single harmless tool call (e.g., `Write-Output "HOOK_TEST"`).
+2. Check whether `<WORKSPACE>\logs\hook_events.jsonl` gained new entries beyond the 4 offline synthetic lines.
 3. Share the sanitized result — then we can lock down M1 knowing **both** exact live `PostToolUse` hook fields and our already-verified `transcript.jsonl` token/recovery source.
