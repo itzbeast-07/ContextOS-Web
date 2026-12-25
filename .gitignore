@@ -1,0 +1,11 @@
+# ContextOS M0 diagnostic outputs (never commit captured local logs)
+logs/
+*.jsonl
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+*.zip

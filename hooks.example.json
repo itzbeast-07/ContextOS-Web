@@ -1,0 +1,17 @@
+{
+  "contextos-m0-inspector": {
+    "enabled": true,
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/Users/Aarsh/AppData/Local/Programs/Python/Python312/python.exe D:/ContextWeb/inspector/hook_inspector.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

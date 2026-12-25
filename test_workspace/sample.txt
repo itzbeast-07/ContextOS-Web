@@ -1,0 +1,3 @@
+Hello ContextOS M0 test workspace.
+Line 2: unchanged sample file content.
+Line 3: modified during M0 controlled test.
