@@ -1,11 +1,32 @@
-# ContextOS M0 diagnostic outputs (never commit captured local logs)
+# ContextOS runtime data and diagnostic outputs (never commit captured local logs)
 logs/
 *.jsonl
+!tests/fixtures/*.jsonl
+.contextos/
+
+# Machine-specific local hook configuration
+.agents/hooks.json
+
+# Local databases
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Python build/runtime artifacts
 __pycache__/
 *.py[cod]
+*.egg-info/
+build/
+dist/
 .pytest_cache/
 .venv/
 venv/
+
+# Secrets and environment files
 .env
 .env.*
+
+# Review archives
 *.zip
